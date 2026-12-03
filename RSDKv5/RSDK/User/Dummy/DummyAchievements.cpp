@@ -70,4 +70,13 @@ void DummyAchievements::RemoveLastAchievementID()
     if (achievementStack.size() > 0)
         achievementStack.erase(achievementStack.begin());
 }
+
+#if RETRO_VER_EGS || RETRO_USE_DUMMY_ACHIEVEMENTS
+#if RETRO_USE_MOD_LOADER
+bool32 DummyAchievements::CheckAchievementPopupEnabled() { return modSettings.disableAchievementPopups == false; }
+#elif !RETRO_USE_ORIGINAL_CODE
+bool32 DummyAchievements::CheckAchievementPopupEnabled() { return !customSettings.disableAchievementPopups; }
+#endif
+#endif
+
 #endif

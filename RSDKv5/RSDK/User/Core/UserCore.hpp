@@ -180,6 +180,9 @@ struct CustomSettings {
     bool32 xyButtonFlip;
     bool32 enableControllerDebugging;
     bool32 disableFocusPause;
+#if RETRO_VER_EGS || RETRO_USE_DUMMY_ACHIEVEMENTS
+    bool32 disableAchievementPopups;
+#endif
 #if RETRO_REV0U
     bool32 forceScripts;
 #endif
