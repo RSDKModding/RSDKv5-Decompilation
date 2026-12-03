@@ -279,6 +279,9 @@ void RSDK::LoadModSettings()
 
     modSettings.redirectSaveRAM  = false;
     modSettings.disableGameLogic = false;
+#if RETRO_VER_EGS || RETRO_USE_DUMMY_ACHIEVEMENTS
+    modSettings.disableAchievementPopups = customSettings.disableAchievementPopups;
+#endif
 
 #if RETRO_REV0U
     modSettings.versionOverride = 0;
@@ -310,6 +313,9 @@ void RSDK::LoadModSettings()
 
         modSettings.redirectSaveRAM |= mod->redirectSaveRAM ? 1 : 0;
         modSettings.disableGameLogic |= mod->disableGameLogic ? 1 : 0;
+#if RETRO_VER_EGS || RETRO_USE_DUMMY_ACHIEVEMENTS
+        modSettings.disableAchievementPopups |= mod->disableAchievementPopups ? 1 : 0;
+#endif
 
 #if RETRO_REV0U
         if (mod->forceVersion)
@@ -684,14 +690,15 @@ bool32 RSDK::LoadMod(ModInfo *info, const std::string &modsPath, const std::stri
     info->fileMap.clear();
     info->excludedFiles.clear();
     info->modLogicHandles.clear();
-    info->name             = "";
-    info->desc             = "";
-    info->author           = "";
-    info->version          = "";
-    info->id               = "";
-    info->active           = false;
-    info->redirectSaveRAM  = false;
-    info->disableGameLogic = false;
+    info->name                     = "";
+    info->desc                     = "";
+    info->author                   = "";
+    info->version                  = "";
+    info->id                       = "";
+    info->active                   = false;
+    info->redirectSaveRAM          = false;
+    info->disableGameLogic         = false;
+    info->disableAchievementPopups = false;
 
     const std::string modDir = modsPath + "/" + folder;
 
@@ -718,8 +725,9 @@ bool32 RSDK::LoadMod(ModInfo *info, const std::string &modsPath, const std::stri
         info->author  = iniparser_getstring(modIni, ":Author", "Unknown Author");
         info->version = iniparser_getstring(modIni, ":Version", "1.0.0");
 
-        info->redirectSaveRAM  = iniparser_getboolean(modIni, ":RedirectSaveRAM", false);
-        info->disableGameLogic = iniparser_getboolean(modIni, ":DisableGameLogic", false);
+        info->redirectSaveRAM          = iniparser_getboolean(modIni, ":RedirectSaveRAM", false);
+        info->disableGameLogic         = iniparser_getboolean(modIni, ":DisableGameLogic", false);
+        info->disableAchievementPopups = iniparser_getboolean(modIni, ":DisableAchievementPopups", false);
 
         info->forceVersion = iniparser_getint(modIni, ":ForceVersion", 0);
         if (!info->forceVersion) {

@@ -229,6 +229,7 @@ struct ModInfo {
     bool active;
     bool redirectSaveRAM;
     bool disableGameLogic;
+    bool disableAchievementPopups;
     bool forceScripts;
     int32 targetVersion;
     int32 forceVersion;
@@ -262,6 +263,10 @@ struct ModSettings {
     int32 activeMod         = -1;
     bool32 redirectSaveRAM  = false;
     bool32 disableGameLogic = false;
+
+#if RETRO_VER_EGS || RETRO_USE_DUMMY_ACHIEVEMENTS
+    bool32 disableAchievementPopups = false;
+#endif
 
 #if RETRO_REV0U
     int32 versionOverride = 0;

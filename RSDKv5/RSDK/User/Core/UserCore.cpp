@@ -323,6 +323,10 @@ void RSDK::LoadSettingsINI()
         customSettings.disableFocusPause         = iniparser_getboolean(ini, "Game:disableFocusPause", false);
         engine.fastForwardSpeed                  = iniparser_getint(ini, "Game:fastForwardSpeed", 8);
 
+#if RETRO_VER_EGS || RETRO_USE_DUMMY_ACHIEVEMENTS
+        customSettings.disableAchievementPopups = iniparser_getboolean(ini, "Game:disableAchievementPopups", false);
+#endif
+
 #if RETRO_REV0U
         customSettings.forceScripts = iniparser_getboolean(ini, "Game:txtScripts", false);
         engine.gameReleaseID        = iniparser_getint(ini, "Game:gameType", 1);
@@ -514,6 +518,10 @@ void RSDK::LoadSettingsINI()
         customSettings.enableControllerDebugging = false;
         customSettings.disableFocusPause         = false;
 
+#if RETRO_VER_EGS || RETRO_USE_DUMMY_ACHIEVEMENTS
+        customSettings.disableAchievementPopups = false;
+#endif
+
 #if RETRO_REV0U
         customSettings.forceScripts = false;
         engine.gameReleaseID        = 0;
@@ -609,6 +617,11 @@ void RSDK::SaveSettingsINI(bool32 writeToFile)
 
             WriteText(file, "; Determines if the engine should pause when window focus is lost or not\n");
             WriteText(file, "disableFocusPause=%s\n", (customSettings.disableFocusPause ? "y" : "n"));
+
+#if RETRO_VER_EGS || RETRO_USE_DUMMY_ACHIEVEMENTS
+            WriteText(file, "; Whether to disable the popups for unlocking achievements\n");
+            WriteText(file, "disableAchievementPopups=%s\n", (customSettings.disableAchievementPopups ? "y" : "n"));
+#endif
 
             WriteText(file, "; The speed to run the game at while holding backspace. Defaults to x8 speed\n");
             WriteText(file, "fastForwardSpeed=%d\n", engine.fastForwardSpeed);

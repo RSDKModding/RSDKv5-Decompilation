@@ -12,7 +12,11 @@ struct DummyAchievements : UserAchievements {
     void SetAchievementNames(String **names, int32 count);
     String *GetAchievementString(String *string);
     String *GetAchievementName(String *name, uint32 id);
+#if !RETRO_USE_ORIGINAL_CODE
+    bool32 CheckAchievementPopupEnabled();
+#else
     inline bool32 CheckAchievementPopupEnabled() { return true; }
+#endif
     int32 GetNextAchievementID();
     void RemoveLastAchievementID();
 #endif
