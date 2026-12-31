@@ -435,13 +435,17 @@ void RSDK::Legacy::v3::LoadStageFiles()
                 SetObjectTypeName(strBuffer, scriptID + i);
             }
 
-#if RETRO_USE_MOD_LOADER && LEGACY_RETRO_USE_COMPILER
+#if RETRO_USE_MOD_LOADER
+#if LEGACY_RETRO_USE_COMPILER
             if (!loadGlobalScripts)
                 modObjCount = modObjCountStore;
             LoadStageXML(true);
             for (int32 i = 0; i < modObjCount - modObjCountStore; ++i) {
                 SetObjectTypeName(modTypeNames[modObjCountStore + i], (scriptID + stageObjectCount) + i);
             }
+#else
+            LoadStageXML(true);
+#endif
 #endif
 
 #if LEGACY_RETRO_USE_COMPILER

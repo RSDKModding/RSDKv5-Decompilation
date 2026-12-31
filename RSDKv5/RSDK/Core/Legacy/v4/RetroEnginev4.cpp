@@ -378,10 +378,12 @@ void RSDK::Legacy::v4::LoadStageXML(bool obj)
 
             if (stageElement) {
                 if (obj) {
+                    LoadXMLSoundFX(stageElement, true);
+#if LEGACY_RETRO_USE_COMPILER
                     LoadXMLObjects(stageElement, true);
+#endif
                 }
                 else {
-                    LoadXMLSoundFX(stageElement, true);
                     LoadXMLPalettes(stageElement);
                 }
             }
