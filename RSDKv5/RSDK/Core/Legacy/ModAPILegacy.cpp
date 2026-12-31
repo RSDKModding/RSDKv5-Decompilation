@@ -45,10 +45,10 @@ void RSDK::Legacy::v4::GetModVersion(int32 *textMenu, int32 *highlight, uint32 *
     menu->entryHighlight[menu->rowCount] = *highlight;
     AddTextMenuEntry(menu, modList[*id].version.c_str());
 }
-void RSDK::Legacy::v4::GetModID(int32 *unused, const char *modFolder)
+void RSDK::Legacy::v4::GetModID(int32 *unused, const char *modID)
 {
     for (int32 n = 0; n < (int)modList.size(); ++n) {
-        if (modList[n].folderName == modFolder) {
+        if (modList[n].id == modID) {
             scriptEng.checkResult = n;
             return;
         }
